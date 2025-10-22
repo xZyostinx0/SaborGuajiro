@@ -1,0 +1,206 @@
+/* RESET BÁSICO (específico para esta página) */
+* {
+  box-sizing: border-box;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* BOTÓN VOLVER (ajustado para base) */
+.btn-volver {
+  display: inline-block;
+  background-color: #6a2d1c;
+  color: #fff;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-weight: 600;
+  box-shadow: 0 3px 8px rgba(106, 45, 28, 0.4);
+  transition: background-color 0.3s ease, transform 0.3s ease;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.btn-volver:hover,
+.btn-volver:focus {
+  background-color: #4e2015;
+  outline: none;
+  transform: translateY(-1px);
+}
+
+/* CONTENEDOR PRINCIPAL (solo tabla) */
+.contenedor {
+  display: flex;
+  flex-direction: column;  /* Solo tabla, así que columna */
+  gap: 40px;
+  justify-content: center;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 20px 0;
+}
+
+/* TABLA */
+.tabla-contenedor {
+  background: #fff;
+  padding: 25px 20px;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+  max-width: 700px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.tabla-contenedor h2 {
+  color: #6a2d1c;
+  font-weight: 700;
+  margin-bottom: 20px;
+  font-size: 1.8rem;
+  text-align: center;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  margin-bottom: 20px;
+}
+
+thead {
+  background-color: #6a2d1c;
+  color: white;
+}
+
+th,
+td {
+  padding: 14px 18px;
+  text-align: left;
+  font-size: 1rem;
+  border-bottom: 1px solid #eee;
+}
+
+th:first-child,
+td:first-child {
+  width: 20%;  /* Columna fecha más estrecha */
+  font-family: monospace;  /* Fecha legible */
+}
+
+tbody tr:hover {
+  background-color: #f9f2ef;
+  transition: background-color 0.3s ease;
+}
+
+/* BOTÓN ELIMINAR */
+.btn-eliminar {
+  background-color: #e74c3c;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 600;
+  transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.btn-eliminar:hover,
+.btn-eliminar:focus {
+  background-color: #c0392b;
+  outline: none;
+  transform: translateY(-1px);
+}
+
+/* CONTENEDOR TOTAL */
+.total-contenedor {
+  margin-top: 25px;
+  text-align: right;
+  padding-top: 15px;
+  border-top: 2px solid #eee;
+}
+
+.total-contenedor h3 {
+  font-weight: 700;
+  font-size: 1.3rem;
+  color: #6a2d1c;
+  margin-bottom: 8px;
+}
+
+.total-monto {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: #4e2015;
+  margin: 0;
+}
+
+/* RESPONSIVE (sincronizado con base) */
+@media (max-width: 900px) {
+  .contenedor {
+    gap: 20px;
+    padding: 10px;
+  }
+
+  .tabla-contenedor {
+    padding: 20px 15px;
+  }
+
+  .total-contenedor {
+    text-align: center;
+  }
+
+  table {
+    font-size: 0.9rem;
+  }
+
+  th,
+  td {
+    padding: 10px 12px;
+  }
+}
+
+@media (max-width: 768px) {
+  /* Sincronizado con sidebar del base */
+  .contenedor {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .btn-volver {
+    display: block;
+    margin: 0 auto 20px auto;
+    width: fit-content;
+  }
+
+  .tabla-contenedor h2 {
+    font-size: 1.5rem;
+  }
+
+  /* Tabla responsive: stack en móvil muy pequeño */
+  table {
+    overflow-x: auto;
+    display: block;
+    white-space: nowrap;
+  }
+}
+.deleteBtn {
+  background-color: #e74c3c;
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.deleteBtn:hover {
+  background-color: #c0392b;
+  transform: scale(1.05);
+}
+
+.deleteBtn:active {
+  transform: scale(0.95);
+}

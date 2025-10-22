@@ -1,0 +1,242 @@
+/* RESET BÁSICO (específico para esta página, no global) */
+* {
+  box-sizing: border-box;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+
+/* CONTENEDOR PRINCIPAL (dentro de main-content del base) */
+.contenedor {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+  justify-content: center;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 20px 0;  /* Espacio interno para no pegar al header */
+}
+
+/* FORMULARIO */
+.formulario-contenedor {
+  background: #fff;
+  padding: 30px 25px;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+  flex: 1 1 320px;
+  max-width: 400px;
+}
+
+.formulario-contenedor h2 {
+  margin-bottom: 25px;
+  color: #6a2d1c;
+  font-weight: 700;
+  font-size: 1.8rem;
+  text-align: center;  /* Centrado para mejor UX */
+}
+
+.form-group {
+  margin-bottom: 20px;
+  position: relative;
+}
+
+label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: #4a4a4a;
+}
+
+input[type="text"],
+input[type="number"] {
+  width: 100%;
+  padding: 12px 14px;
+  font-size: 1rem;
+  border: 1.8px solid #ccc;
+  border-radius: 8px;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+input[type="text"]:focus,
+input[type="number"]:focus {
+  border-color: #6a2d1c;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(106, 45, 28, 0.1);  /* Focus ring accesible */
+}
+
+.error {
+  color: #e74c3c;
+  font-size: 0.85rem;
+  position: absolute;
+  bottom: -18px;
+  left: 0;
+  display: none;
+}
+
+/* BOTÓN GUARDAR */
+.btn-guardar {
+  width: 100%;
+  padding: 14px;
+  background-color: #6a2d1c;
+  color: white;
+  font-weight: 700;
+  font-size: 1.1rem;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  box-shadow: 0 5px 15px rgba(106, 45, 28, 0.5);
+  transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.btn-guardar:hover,
+.btn-guardar:focus {
+  background-color: #4e2015;
+  outline: none;
+  transform: translateY(-2px);
+}
+
+/* TABLA */
+.tabla-contenedor {
+  flex: 2 1 600px;
+  background: #fff;
+  padding: 25px 20px;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+  max-width: 700px;
+  display: flex;
+  flex-direction: column;
+}
+
+.tabla-contenedor h2 {
+  color: #6a2d1c;
+  font-weight: 700;
+  margin-bottom: 20px;
+  font-size: 1.8rem;
+  text-align: center;  /* Centrado para consistencia */
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  margin-bottom: 20px;  /* Espacio antes del total */
+}
+
+thead {
+  background-color: #6a2d1c;
+  color: white;
+}
+
+th,
+td {
+  padding: 14px 18px;
+  text-align: left;
+  font-size: 1rem;
+  border-bottom: 1px solid #eee;
+}
+
+tbody tr:hover {
+  background-color: #f9f2ef;
+  transition: background-color 0.3s ease;
+}
+
+/* BOTÓN ELIMINAR */
+.btn-eliminar {
+  background-color: #e74c3c;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 600;
+  transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.btn-eliminar:hover,
+.btn-eliminar:focus {
+  background-color: #c0392b;
+  outline: none;
+  transform: translateY(-1px);
+}
+
+/* CONTENEDOR TOTAL */
+.total-contenedor {
+  margin-top: 25px;
+  text-align: right;
+  padding-top: 15px;
+  border-top: 2px solid #eee;  /* Separador visual */
+}
+
+.total-contenedor h3 {
+  font-weight: 700;
+  font-size: 1.3rem;
+  color: #6a2d1c;
+  margin-bottom: 8px;
+}
+
+.total-monto {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: #4e2015;
+  margin: 0;
+}
+
+/* RESPONSIVE (compatible con sidebar del base) */
+@media (max-width: 900px) {
+  .contenedor {
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;  /* Menos gap en móvil */
+  }
+
+  .formulario-contenedor,
+  .tabla-contenedor {
+    max-width: 100%;
+    width: 100%;
+    padding: 20px 15px;  /* Padding reducido en móvil */
+  }
+
+  .total-contenedor {
+    text-align: center;
+  }
+
+  table {
+    font-size: 0.9rem;  /* Texto más pequeño en tabla móvil */
+  }
+
+  th,
+  td {
+    padding: 10px 12px;  /* Padding reducido */
+  }
+}
+
+@media (max-width: 768px) {
+  /* Sincronizado con responsive del base (sidebar colapsa) */
+  .contenedor {
+    padding-left: 20px;  /* Espacio extra si sidebar está oculta */
+    padding-right: 20px;
+  }
+
+
+  .formulario-contenedor h2,
+  .tabla-contenedor h2 {
+    font-size: 1.5rem;  /* Títulos más pequeños */
+  }
+}
+
+/* Estilos para errores visibles (usados en JS) */
+.error {
+  display: none;
+  margin-top: 5px;
+  position: relative;  /* Cambiado de absolute para mejor posicionamiento en móvil */
+}
+
+.error.show {
+  display: block;
+}

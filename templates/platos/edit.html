@@ -1,0 +1,173 @@
+{% extends 'admin_general.html' %}
+
+{% block titulo %}Editar Plato - {{ plato.PL_nombre if plato else 'Nuevo' }} - Panel Administrativo{% endblock %}
+
+<!-- CSS y Recursos Específicos -->
+{% block estilos %}
+  <!-- SweetAlert2 (si no en base) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+  <!-- CSS Específico de Platos (reutilizado para formulario) -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/platos_edit.css') }}">
+{% endblock %}
+
+{% block contenido %}
+
+<!-- Contenedor Principal: Solo Formulario para Edición -->
+<div class="contenedor">
+  <!-- Formulario de Edición -->
+  <section class="formulario-contenedor">
+    <h2><i class="fas fa-edit"></i> Editar Plato: {{ plato.PL_nombre }}</h2>
+    <p class="info-editar">Actualiza los campos deseados. La imagen es opcional (deja vacía para mantener la actual).</p>
+    
+    <!-- Formulario con Acción para Actualizar -->
+    <form id="form-plato-editar" action="{{ url_for('platos.actualizar', PL_id=plato.PL_id) }}" method="POST" enctype="multipart/form-data" novalidate>
+      <div class="form-group">
+        <label for="PL_nombre">Nombre:</label>
+        <input type="text" name="PL_nombre" id="PL_nombre" value="{{ plato.PL_nombre }}" required>
+        <div class="error" id="error-PL_nombre">Este campo es requerido.</div>
+      </div>
+
+      <div class="form-group">
+        <label for="PL_descripcion">Descripción:</label>
+        <input type="text" name="PL_descripcion" id="PL_descripcion" value="{{ plato.PL_descripcion }}" required>
+        <div class="error" id="error-PL_descripcion">Este campo es requerido.</div>
+      </div>
+
+      <div class="form-group">
+        <label for="PL_precio">Precio:</label>
+        <input type="number" name="PL_precio" id="PL_precio" step="0.01" min="0" value="{{ plato.PL_precio }}" required>
+        <div class="error" id="error-PL_precio">Precio inválido (debe ser mayor a 0).</div>
+      </div>
+
+      <div class="form-group">
+        <label for="CA_id">Categoría:</label>
+        <select name="CA_id" id="CA_id" required>
+          <option value="" disabled>Selecciona una categoría</option>
+          {% for categoria in categorias %}
+            <option value="{{ categoria.CA_id }}" {% if plato.CA_id == categoria.CA_id %}selected{% endif %}>
+              {{ categoria.CA_nombre }}
+            </option>
+          {% endfor %}
+        </select>
+
+      </div>
+
+      <div class="form-group">
+        <label for="PL_estado">Estado:</label>
+        <select name="PL_estado" id="PL_estado" required>
+          <option value="" disabled>Selecciona su estado</option>
+          <option value="disponible" {% if plato.PL_estado == 'disponible' %}selected{% endif %}>Disponible</option>
+          <option value="agotado" {% if plato.PL_estado == 'agotado' %}selected{% endif %}>Agotado</option>
+        </select>
+        <div class="error" id="error-PL_estado">Selecciona un estado.</div>
+      </div>
+
+      <div class="form-group">
+        <label for="PL_img">Nueva Imagen (opcional):</label>
+        <input type="file" name="PL_img" id="PL_img" accept="image/*">  <!-- No required para edición -->
+        {% if plato.PL_img %}
+          <p class="img-actual">Imagen actual: 
+            <img src="{{ url_for('static', filename=plato.PL_img) }}" alt="{{ plato.PL_nombre }}" width="100" class="img-preview">
+            <br><small>Sube una nueva para reemplazarla.</small>
+          </p>
+        {% else %}
+          <p class="img-actual">No hay imagen actual.</p>
+        {% endif %}
+        <div class="error" id="error-PL_img">Selecciona una imagen válida (JPG/PNG) si deseas cambiarla.</div>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn-guardar">Actualizar Plato</button>
+        <a href="{{ url_for('platos.listado_platos') }}" class="btn-cancelar">Cancelar y Volver al Listado</a>
+      </div>
+    </form>
+  </section>
+</div>
+{% endblock %}
+
+{% block scripts %}
+  <!-- Scripts del base (heredados) -->
+  {{ super() }}
+  <!-- SweetAlert2 (si no en base) -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <!-- JS Específico de Platos (reutilizado, con ajustes para edición) -->
+  <script src="{{ url_for('static', filename='js/create.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/admin.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/admin_sidebar.js') }}"></script>
+
+  <!-- JS Inline Ajustado para Edición (si create.js no lo maneja) -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const form = document.getElementById('form-plato-editar');
+      if (form) {
+        form.addEventListener('submit', function(e) {
+          // Validaciones básicas (similares a create.js)
+          const nombre = document.getElementById('PL_nombre').value.trim();
+          const descripcion = document.getElementById('PL_descripcion').value.trim();
+          const precio = parseFloat(document.getElementById('PL_precio').value);
+          const categoria = document.getElementById('CA_id').value;
+          const estado = document.getElementById('PL_estado').value;
+          const imgFile = document.getElementById('PL_img').files[0];
+
+          if (!nombre || !descripcion || !categoria || !estado || isNaN(precio) || precio <= 0) {
+            e.preventDefault();
+            Swal.fire({
+              icon: 'error',
+              title: 'Campos Incompletos o Inválidos',
+              text: 'Verifica nombre, descripción, precio (>0), categoría y estado.',
+              confirmButtonColor: '#6b2d1a'
+            });
+            return false;
+          }
+
+          if (imgFile && !['image/jpeg', 'image/png', 'image/jpg'].includes(imgFile.type)) {
+            e.preventDefault();
+            Swal.fire({
+              icon: 'error',
+              title: 'Imagen Inválida',
+              text: 'Solo JPG/PNG permitidos.',
+              confirmButtonColor: '#6b2d1a'
+            });
+            return false;
+          }
+
+          // Confirmación para Edición
+          e.preventDefault();
+          Swal.fire({
+            title: '¿Actualizar Plato?',
+            text: `¿Estás seguro de actualizar "${nombre}" con precio $${precio.toFixed(2)} y estado "${estado}"?`,
+            icon: 'question',
+            showCancelButton: true,
+            confirmButtonColor: '#6b2d1a',
+            cancelButtonColor: '#6c757d',
+            confirmButtonText: 'Sí, actualizar',
+            cancelButtonText: 'Cancelar'
+          }).then((result) => {
+            if (result.isConfirmed) {
+              form.submit();
+            }
+          });
+        });
+      }
+    });
+
+    const logoutBtn = document.getElementById('logoutBtn');
+      if (logoutBtn) {
+        logoutBtn.addEventListener('click', e => {
+          e.preventDefault();
+          Swal.fire({
+            title: '¿Cerrar Sesión?',
+            text: '¿Estás seguro?',
+            icon: 'question',
+            showCancelButton: true,
+            confirmButtonColor: '#e74c3c',
+            cancelButtonColor: '#6c757d',
+            confirmButtonText: 'Sí, cerrar sesión',
+            cancelButtonText: 'Cancelar'
+          }).then(result => {
+            if (result.isConfirmed) window.location.href = "{{ url_for('login.logout') }}";
+          });
+        });
+      }
+  </script>
+{% endblock %}

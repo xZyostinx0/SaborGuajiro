@@ -1,0 +1,212 @@
+/* RESET Y BASE (específicos para usuarios, compatibles con base) */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Arial', sans-serif;
+}
+
+/* FLASH MESSAGES */
+.flash-messages {
+  margin: 10px 0;
+}
+
+.alert {
+  padding: 10px;
+  border-radius: 6px;
+  margin-bottom: 10px;
+}
+
+.alert-success {
+  background: #d4edda;
+  color: #155724;
+  border: 1px solid #c3e6cb;
+}
+
+.alert-error {
+  background: #f8d7da;
+  color: #721c24;
+  border: 1px solid #f5c6cb;
+}
+
+/* LAYOUT (simplificado para edición: solo formulario/info) */
+.dashboard-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  margin: 20px 0;
+  max-width: 800px;  /* Centrado para formulario único */
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* SECCIÓN DE INFORMACIÓN ACTUAL (nueva para edición) */
+.info-section {
+  background: #fff;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.info-section h2 {
+  color: #6b2d1a;
+  margin-bottom: 15px;
+  font-size: 1.2rem;
+}
+
+.info-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: #f8f9fa;
+  padding: 15px;
+  border-radius: 8px;
+  border-left: 4px solid #6b2d1a;
+}
+
+.info-card p {
+  margin: 0;
+  font-size: 0.95rem;
+  color: #333;
+}
+
+/* FORMULARIO */
+.form-section {
+  background: #fff;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.form-section h2 {
+  color: #6b2d1a;
+  margin-bottom: 15px;
+  font-size: 1.2rem;
+}
+
+.form-container {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-container label {
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 5px;
+  font-size: 0.95rem;
+}
+
+.form-container input,
+.form-container select {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  margin-bottom: 20px;
+  font-size: 0.95rem;
+  box-sizing: border-box;
+  transition: border-color 0.3s;
+}
+
+.form-container input:focus,
+.form-container select:focus {
+  border-color: #6b2d1a;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(107, 45, 26, 0.1);
+}
+
+/* ACCIONES DEL FORMULARIO (nuevo para edición) */
+.form-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: space-between;
+  margin-top: 10px;
+}
+
+.form-container button[type="submit"] {
+  background: linear-gradient(135deg, #6b2d1a, #8b4513);
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s;
+  flex: 1;
+}
+
+.form-container button[type="submit"]:hover {
+  background: linear-gradient(135deg, #ac8900, #d4af37);
+  transform: translateY(-2px);
+}
+
+.btn-cancelar {
+  background: #6c757d;
+  color: white;
+  padding: 12px 20px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: bold;
+  text-align: center;
+  transition: all 0.3s;
+  flex: 1;
+  display: inline-block;
+}
+
+.btn-cancelar:hover {
+  background: #5a6268;
+  transform: translateY(-2px);
+  color: white;
+}
+
+/* BADGE PARA ROL (usado en info) */
+.rol-badge {
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  font-weight: bold;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.rol-badge.admin {
+  background: #ac8900;
+  color: #6e3827;
+}
+
+.rol-badge.empleado {
+  background: #6c757d;
+  color: white;
+}
+
+/* RESPONSIVE (sincronizado con base) */
+@media (max-width: 768px) {
+  .dashboard-layout {
+    gap: 20px;
+    margin: 10px;
+  }
+
+  .info-section,
+  .form-section {
+    padding: 15px;
+  }
+
+  .info-section h2,
+  .form-section h2 {
+    font-size: 1.1rem;
+  }
+
+  .info-card {
+    padding: 10px;
+  }
+
+  .form-actions {
+    flex-direction: column;
+  }
+
+  .btn-cancelar,
+  .form-container button[type="submit"] {
+    width: 100%;
+  }
+}

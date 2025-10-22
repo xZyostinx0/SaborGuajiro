@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sabor Guajiro - Menú</title>
+
+  <link rel="icon" type="image/png" href="{{ url_for('static', filename='img/logo.png') }}">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/menu.css') }}">
+</head>
+<body>
+
+  <!-- 🔹 NAVBAR FIJO -->
+  <nav class="navbar">
+    {% if session.get('U_rol') in ['admin', 'empleado'] %}
+    <a href="{{ url_for('admin.dashboard') }}" class="btn-volver">← Volver</a>
+    {% else %}
+    <a href="{{ url_for('index.index') }}" class="btn-volver">← Volver</a>
+    {% endif %}
+    <h1 class="titulo-navbar">Sabor Guajiro</h1>
+
+    <!-- 🪑 Selector de mesa -->
+    <div class="mesa-select-container">
+      <label for="mesaSelect">Mesa:</label>
+      <select id="mesaSelect">
+        <option value="">Seleccionar...</option>
+        <option value="Mesa 1">Mesa 1</option>
+        <option value="Mesa 2">Mesa 2</option>
+        <option value="Mesa 3">Mesa 3</option>
+        <option value="Mesa 4">Mesa 4</option>
+        <option value="Mesa 5">Mesa 5</option>
+      </select>
+    </div>
+
+    <!-- 🛒 Carrito -->
+    <div class="cart-wrap">
+      <i class="fa-solid fa-cart-plus cart-icon" id="cart-icon"></i>
+      <span class="cart-count">0</span>
+
+      <div class="buy-card" id="buy-card">
+        <ul class="nav-card" id="nav-card"></ul>
+        <div class="buy-footer">
+          <div class="mesa-info">🪑 Mesa: <span id="mesa-seleccionada">Ninguna</span></div>
+          <div class="total-line">Total: <span id="cart-total">$0</span></div>
+          <button id="vaciarCarrito" class="vaciar-btn">VACIAR CARRITO</button>
+          <button id="finalizarBtn" class="finalizar-btn">FINALIZAR PEDIDO</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 🔹 NAVEGACIÓN POR CATEGORÍAS -->
+  <div class="menu-nav">
+    {% for cat_nombre in categorias.keys() %}
+      {% set cat_id = cat_nombre.lower().replace(' ', '-').replace('_', '-') %}
+      <a href="#{{ cat_id }}">{{ cat_nombre }}</a>
+    {% endfor %}
+  </div>
+
+  <!-- 🔹 SECCIONES DE PLATOS -->
+  {% for cat_nombre, platos_cat in categorias.items() %}
+    {% set section_id = cat_nombre.lower().replace(' ', '-').replace('_', '-') %}
+    <section id="{{ section_id }}" class="menu-section">
+      <h2>{{ cat_nombre }}</h2>
+      <div id="grid-{{ section_id }}" class="grid">
+        {% if platos_cat %}
+          {% for plato in platos_cat %}
+          <div class="items"
+              data-id="{{ plato['PL_id'] if plato.get('PL_id') else '' }}"
+              data-nombre="{{ plato['PL_nombre'] if plato.get('PL_nombre') else '' }}"
+              data-precio="{{ plato['PL_precio'] if plato.get('PL_precio') else 0 }}"
+              data-descripcion="{{ plato['PL_descripcion'] if plato.get('PL_descripcion') else '' }}"
+              data-estado="{{ plato['PL_estado'] if plato.get('PL_estado') else 'agotado' }}">
+
+            <img src="{{ url_for('static', filename='uploads/' ~ (plato['PL_imagen'] if plato.get('PL_imagen') else 'no-image.jpg')) }}"
+                  alt="{{ plato['PL_nombre'] if plato.get('PL_nombre') else 'Plato' }}">
+
+            <h3>{{ plato['PL_nombre'] if plato.get('PL_nombre') else 'Sin nombre' }}</h3>
+
+            {% set estado = (plato.get('PL_estado') or 'agotado').strip().lower() %}
+            <div class="estado-badge {{ estado }}">
+              <i class="fas fa-{{ 'check-circle' if estado == 'disponible' else 'times-circle' }}"></i>
+              {{ 'Disponible' if estado == 'disponible' else 'Agotado' }}
+            </div>
+
+            <div class="precio">
+              <p class="price">${{ "%.2f"|format(plato['PL_precio'] if plato.get('PL_precio') else 0) }}</p>
+            </div>
+
+            <p>{{ plato['PL_descripcion'] if plato.get('PL_descripcion') else 'Sin descripción' }}</p>
+
+            <div class="acciones">
+              {% if plato.get('PL_estado') == 'disponible' %}
+                <button class="add-btn">Agregar al carrito</button>
+              {% else %}
+                <button class="add-btn disabled" disabled>Agregar al carrito</button>
+              {% endif %}
+            </div>
+          </div>
+          {% endfor %}
+        {% else %}
+          <p style="text-align: center; color: rgb(99, 68, 68); grid-column: 1 / -1; padding: 20px;">
+            No hay platos disponibles en {{ cat_nombre }}.
+          </p>
+        {% endif %}
+      </div>
+    </section>
+  {% endfor %}
+
+  <!-- 🔹 Script principal -->
+  <script src="{{ url_for('static', filename='js/menu.js') }}"></script>
+</body>
+</html>

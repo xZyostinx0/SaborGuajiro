@@ -1,0 +1,146 @@
+{% extends 'admin_general.html' %}
+
+{% block titulo %}Gestión de Usuarios - Panel Administrativo{% endblock %}
+
+<!-- CSS y Recursos Específicos -->
+{% block estilos %}
+  <!-- Font Awesome para iconos (ej. en badges) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- SweetAlert2 para JS (si no en base) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+  <!-- CSS Específico de Usuarios (externo, full-width) -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/usuarios.css') }}">
+{% endblock %}
+
+{% block contenido %}
+<!-- Flash Messages (full-width arriba) -->
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    <div class="flash-messages">
+      {% for category, message in messages %}
+        <div class="alert alert-{{ 'success' if category == 'success' else 'error' }}">
+          {{ message }}
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+{% endwith %}
+
+<!-- Layout: Formulario y Tabla (uno debajo del otro, full-width) -->
+<div class="dashboard-layout">
+  <!-- Formulario para Agregar Usuario (full-width) -->
+  <div class="form-section">
+    <h2 class="section-title"><i class="fas fa-user-plus"></i> Agregar Nuevo Usuario</h2>
+    <form action="{{ url_for('usuarios.guardar_usuario') }}" method="POST" id="form-usuario" class="form-container">
+      <label for="U_nombre">Nombre Completo:</label>
+      <input type="text" id="U_nombre" name="U_nombre" placeholder="Ej. Nombre Apellido" required>
+
+      <label for="U_contrasena">Contraseña:</label>
+      <input type="password" id="U_contrasena" name="U_contrasena" placeholder="Mínimo 6 caracteres" required>
+
+      <label for="U_correo">Correo Electrónico:</label>
+      <input type="email" id="U_correo" name="U_correo" placeholder="Ej. ejemplo@example.com" required>
+
+      <label for="U_rol">Rol:</label>
+      <select id="U_rol" name="U_rol" required>
+        <option value="">Selecciona un rol</option>
+        <option value="admin">Admin</option>
+        <option value="empleado">Empleado</option>
+      </select>
+
+      <button type="submit"><i class="fas fa-save"></i> Crear Usuario</button>
+    </form>
+  </div>
+
+  <!-- Tabla de Usuarios  -->
+  <div class="table-section">
+    <h2><i class="fas fa-users"></i> Lista de Usuarios</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Nombre</th>
+          <th>Correo</th>
+          <th>Rol</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% if usuarios %}
+          {% for usuario in usuarios %}
+            <tr>
+              <td>{{ usuario.U_id }}</td>
+              <td>{{ usuario.U_nombre }}</td>
+              <td>{{ usuario.U_correo }}</td>
+              <td>
+                <span class="rol-badge {{ usuario.U_rol }}">
+                  <i class="fas fa-user-{{ 'crown' if usuario.U_rol == 'admin' else 'shield-alt' }}"></i>
+                  {{ usuario.U_rol.title() }}
+                </span>
+              </td>
+              <td>
+                {% if session.get('U_rol') == 'admin' %}
+                  {% if usuario.U_id == session.get('U_id') %}
+                    <a href="{{ url_for('usuarios.editar_usuario', id=usuario.U_id) }}" class="btn-edit">
+                      <i class="fas fa-edit"></i> Editar
+                    </a>
+                  {% elif usuario.U_rol == 'empleado' %}
+                    <a href="{{ url_for('usuarios.editar_usuario', id=usuario.U_id) }}" class="btn-edit">
+                      <i class="fas fa-edit"></i> Editar
+                    </a>
+                    <form method="POST" action="{{ url_for('usuarios.eliminar_usuario', id=usuario.U_id) }}" class="form-eliminar" style="display: inline;">
+                      <button type="submit" class="deleteBtn"><i class="fas fa-trash"></i> Eliminar</button>
+                    </form>
+                  {% else %}
+                    N/A
+                  {% endif %}
+                {% else %}
+                  N/A
+                {% endif %}
+              </td>
+            </tr>
+          {% endfor %}
+        {% else %}
+          <tr>
+            <td colspan="5" style="text-align: center; color: #999; padding: 20px;">No hay usuarios registrados.</td>
+          </tr>
+        {% endif %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+  <!-- Scripts del base (heredados) -->
+  {{ super() }}
+  <!-- SweetAlert2 (si no en base) -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <!-- Scripts específicos de usuarios -->
+  <script src="{{ url_for('static', filename='js/admin.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/admin_sidebar.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/agregar.js') }}"></script>
+  
+  <!-- Script para Confirmación de Logout -->
+  <!-- Confirmar Cerrar Sesión -->
+  <script>
+    const logoutBtn = document.getElementById('logoutBtn');
+      if (logoutBtn) {
+        logoutBtn.addEventListener('click', e => {
+          e.preventDefault();
+          Swal.fire({
+            title: '¿Cerrar Sesión?',
+            text: '¿Estás seguro?',
+            icon: 'question',
+            showCancelButton: true,
+            confirmButtonColor: '#e74c3c',
+            cancelButtonColor: '#6c757d',
+            confirmButtonText: 'Sí, cerrar sesión',
+            cancelButtonText: 'Cancelar'
+          }).then(result => {
+            if (result.isConfirmed) window.location.href = "{{ url_for('login.logout') }}";
+          });
+        });
+      }
+  </script>
+{% endblock %}

@@ -1,0 +1,174 @@
+{% extends 'admin_general.html' %}
+
+{% block titulo %}Gestionar Platos - Panel Administrativo{% endblock %}
+
+{% block estilos %}
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/platos_create.css') }}">
+{% endblock %}
+
+{% block contenido %}
+<div class="contenedor">
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div class="flash-messages">
+        {% for category, message in messages %}
+          <div class="alert alert-{{ 'success' if category == 'success' else 'error' }}">
+            {{ message }}
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+  <!-- FORMULARIO -->
+  <section class="formulario-contenedor">
+    <h2>Agregar Nuevo Plato</h2>
+
+    <form action="{{ url_for('platos.crear') }}" method="POST" enctype="multipart/form-data">
+      <div class="form-group">
+        <label for="PL_nombre">Nombre:</label>
+        <input type="text" name="PL_nombre" id="PL_nombre" required>
+      </div>
+
+      <div class="form-group">
+        <label for="PL_descripcion">Descripción:</label>
+        <textarea name="PL_descripcion" id="PL_descripcion" rows="3" required></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="PL_precio">Precio:</label>
+        <input type="number" name="PL_precio" id="PL_precio" step="0.01" min="0" required>
+      </div>
+
+       <div class="form-group">
+         <label for="PL_estado">Estado:</label>
+<select name="PL_estado" id="PL_estado" required>
+  <option value="disponible">Disponible</option>
+  <option value="agotado">Agotado</option>
+</select>
+
+         </select>
+         </div>
+
+      <div class="form-group">
+        <label for="CA_id">Categoría:</label>
+        <select name="CA_id" id="CA_id" required>
+          <option value="" disabled selected>Selecciona una categoría</option>
+          {% for categoria in categorias %}
+            <option value="{{ categoria.CA_id }}">{{ categoria.CA_nombre }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="PL_imagen">Referencia Visual:</label>
+        <input type="file" name="PL_imagen" id="PL_imagen" accept="image/*" required>
+        <div id="preview" class="preview-img"></div>
+      </div>
+
+      <button type="submit" class="btn-guardar">Guardar</button>
+    </form>
+  </section>
+
+  <!-- TABLA DE PLATOS -->
+  <section class="tabla-contenedor">
+    <h2>Platos Registrados</h2>
+    {% if platos %}
+      <table>
+        <thead>
+          <tr>
+            <th>Imagen</th>
+            <th>Nombre</th>
+            <th>Descripción</th>
+            <th>Precio</th>
+            <th>Categoría</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for plato in platos %}
+            <tr>
+              <td>
+                  <!-- Imagen del plato -->
+                  <img src="{{ url_for('static', filename='uploads/' ~ (plato['PL_imagen'] if plato.get('PL_imagen') else 'no-image.jpg')) }}" 
+                  alt="{{ plato['PL_nombre'] if plato.get('PL_nombre') else 'Plato' }}" width="60" class="mini-img">
+              </td>
+              <td>{{ plato.PL_nombre }}</td>
+              <td>{{ plato.PL_descripcion[:60] }}...</td>
+              <td>${{ '%.2f'|format(plato.PL_precio) }}</td>
+              <td>{{ plato.CA_nombre }}</td>
+              <td>
+                <a href="{{ url_for('platos.editar', PL_id=plato.PL_id) }}" class="btn-editar">Editar</a>
+                <form method="POST" action="{{ url_for('platos.eliminar', PL_id=plato.PL_id) }}" style="display:inline;"
+                      onsubmit="return confirmDeletePlato(event, '{{ plato.PL_nombre }}');">
+                  <button type="submit" class="btn-eliminar">Eliminar</button>
+                </form>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p style="text-align:center; color:#521f1f; font-style:italic; padding:20px;">No hay platos registrados aún.</p>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}
+
+{% block scripts %}
+  {{ super() }}
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+  <script>
+    // Confirmación al eliminar
+    function confirmDeletePlato(event, nombre) {
+      event.preventDefault();
+      Swal.fire({
+        title: `¿Eliminar "${nombre}"?`,
+        text: "Esta acción no se puede deshacer.",
+        icon: "warning",
+        showCancelButton: true,
+        confirmButtonColor: "#e74c3c",
+        cancelButtonColor: "#6c757d",
+        confirmButtonText: "Sí, eliminar",
+        cancelButtonText: "Cancelar"
+      }).then((result) => {
+        if (result.isConfirmed) event.target.submit();
+      });
+    }
+
+    // Vista previa de imagen
+    document.getElementById("PL_imagen").addEventListener("change", function(e) {
+      const preview = document.getElementById("preview");
+      preview.innerHTML = "";
+      const file = e.target.files[0];
+      if (file) {
+        const img = document.createElement("img");
+        img.src = URL.createObjectURL(file);
+        img.alt = "Vista previa";
+        img.classList.add("preview-img");
+        preview.appendChild(img);
+      }
+    });
+  const logoutBtn = document.getElementById('logoutBtn');
+    if (logoutBtn) {
+      logoutBtn.addEventListener('click', e => {
+        e.preventDefault();
+        Swal.fire({
+          title: '¿Cerrar Sesión?',
+          text: '¿Estás seguro?',
+          icon: 'question',
+          showCancelButton: true,
+          confirmButtonColor: '#e74c3c',
+          cancelButtonColor: '#6c757d',
+          confirmButtonText: 'Sí, cerrar sesión',
+          cancelButtonText: 'Cancelar'
+        }).then(result => {
+          if (result.isConfirmed) window.location.href = "{{ url_for('login.logout') }}";
+        });
+      });
+    }
+    
+  </script>
+{% endblock %}

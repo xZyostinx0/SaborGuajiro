@@ -1,0 +1,320 @@
+/* CSS ESPECÍFICO PARA EDICIÓN DE PLATOS (FULL-WIDTH: SOLO FORMULARIO) */
+
+/* FLASH MESSAGES (full-width arriba, si usas) */
+.flash-messages {
+  width: 100%;
+  padding: 0 20px;
+  margin: 10px 0 0 0;
+  box-sizing: border-box;
+}
+
+.alert {
+  padding: 12px 16px;
+  border-radius: 6px;
+  margin-bottom: 10px;
+  font-weight: 500;
+  width: 100%;
+}
+
+.alert-success {
+  background: #d4edda;
+  color: #155724;
+  border: 1px solid #c3e6cb;
+}
+
+.alert-error {
+  background: #f8d7da;
+  color: #721c24;
+  border: 1px solid #f5c6cb;
+}
+
+/* LAYOUT: FULL-WIDTH (solo formulario) */
+.contenedor {
+  display: flex;
+  flex-direction: column;  /* Vertical para consistencia */
+  margin: 20px 0;  /* Solo vertical */
+  width: 100%;  /* Full-width */
+  max-width: none;  /* Sin límites */
+  padding: 0;  /* Sin padding lateral */
+  box-sizing: border-box;
+}
+
+.formulario-contenedor {
+  background: #fff;
+  padding: 25px 20px;  /* Padding lateral mínimo (0 para full-bleed) */
+  border-radius: 0;  /* Sin bordes para seamless */
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  width: 100%;  /* Full-width */
+  margin: 0;
+  box-sizing: border-box;
+  max-width: 800px;  /* Opcional: Limita form a ancho legible en desktop ancho */
+  margin: 0 auto;  /* Centra si full-width es demasiado */
+}
+
+.formulario-contenedor h2 {
+  color: #6b2d1a;
+  margin-bottom: 10px;
+  font-size: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* INFO EDITAR */
+.info-editar {
+  color: #666;
+  font-style: italic;
+  margin-bottom: 20px;
+  padding: 10px;
+  background: #f8f9fa;
+  border-left: 4px solid #6b2d1a;
+  border-radius: 4px;
+  width: 100%;
+}
+
+/* FORMULARIO DE EDICIÓN */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  font-weight: bold;
+  color: #333;
+  font-size: 0.95rem;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  transition: border-color 0.3s, box-shadow 0.3s;
+  background: #f9f9f9;
+  box-sizing: border-box;
+  resize: vertical;  /* Solo vertical para textarea */
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+  border-color: #6b2d1a;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(107, 45, 26, 0.1);
+  background: white;
+}
+
+.form-group input[type="file"] {
+  padding: 8px;  /* Menos padding para file */
+  background: white;
+  border-style: dashed;
+}
+
+/* ERRORES (ocultos por default, visibles en JS) */
+.error {
+  display: none;  /* Oculto inicialmente */
+  color: #e74c3c;
+  font-size: 0.85rem;
+  margin-top: 5px;
+  padding: 5px;
+  background: #f8d7da;
+  border: 1px solid #f5c6cb;
+  border-radius: 4px;
+}
+
+.error.visible {  /* Clase para mostrar en JS */
+  display: block;
+}
+
+/* IMAGEN ACTUAL (opcional en edición) */
+.img-actual {
+  margin-top: 10px;
+  color: #666;
+  font-size: 0.9rem;
+}
+
+.img-preview {
+  border-radius: 6px;
+  border: 1px solid #ddd;
+  object-fit: cover;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  transition: transform 0.3s;
+}
+
+.img-preview:hover {
+  transform: scale(1.05);
+}
+
+.img-actual small {
+  color: #999;
+  font-style: italic;
+}
+
+/* ACCIONES DEL FORM (botones) */
+.form-actions {
+  display: flex;
+  gap: 15px;
+  margin-top: 30px;
+  flex-wrap: wrap;  /* Envuelve en móvil */
+}
+
+.btn-guardar {
+  background: linear-gradient(135deg, #6b2d1a, #8b4513);
+  color: white;
+  border: none;
+  padding: 14px 24px;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: center;
+  font-size: 1rem;
+  flex: 1;  /* Crece para llenar espacio */
+  min-width: 150px;
+}
+
+.btn-guardar:hover {
+  background: linear-gradient(135deg, #ac8900, #d4af37);
+  transform: translateY(-2px);
+}
+
+.btn-cancelar {
+  background: #6c757d;
+  color: white;
+  padding: 14px 24px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: all 0.3s;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: center;
+  font-size: 1rem;
+  flex: 1;  /* Igual que guardar */
+  min-width: 150px;
+  text-align: center;
+}
+
+.btn-cancelar:hover {
+  background: #5a6268;
+  transform: translateY(-2px);
+  color: white;
+}
+
+/* RESPONSIVE (móvil: ≤768px) */
+@media (max-width: 768px) {
+  .flash-messages {
+    padding: 0 15px;
+  }
+
+  .contenedor {
+    margin: 10px 0;
+  }
+
+  .formulario-contenedor {
+    padding: 15px 15px;
+    max-width: 100%;  /* Full-width en móvil */
+    margin: 0;
+  }
+
+  .formulario-contenedor h2 {
+    font-size: 1.2rem;
+  }
+
+  .info-editar {
+    padding: 8px;
+    font-size: 0.9rem;
+  }
+
+  .form-group {
+    margin-bottom: 15px;
+  }
+
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    padding: 10px 12px;
+    font-size: 0.9rem;
+  }
+
+  .form-group input[type="file"] {
+    padding: 6px;
+  }
+
+  .error {
+    font-size: 0.8rem;
+    padding: 4px;
+  }
+
+  .img-preview {
+    width: 80px;
+    height: auto;
+  }
+
+  .form-actions {
+    gap: 10px;
+    flex-direction: column;  /* Apila botones en móvil */
+  }
+
+  .btn-guardar,
+  .btn-cancelar {
+    padding: 12px 20px;
+    font-size: 0.95rem;
+    width: 100%;  /* Full-width en apilado */
+  }
+
+  /* Extra: Para pantallas muy pequeñas (≤480px) */
+  @media (max-width: 480px) {
+    .flash-messages {
+      padding: 0 10px;
+    }
+
+    .formulario-contenedor {
+      padding: 10px 10px;
+    }
+
+    .formulario-contenedor h2 {
+      font-size: 1.1rem;
+    }
+
+    .info-editar {
+      padding: 6px;
+      font-size: 0.85rem;
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      padding: 8px 10px;
+      font-size: 0.85rem;
+    }
+
+    .img-preview {
+      width: 60px;
+    }
+
+    .form-actions {
+      gap: 8px;
+      margin-top: 20px;
+    }
+
+    .btn-guardar,
+    .btn-cancelar {
+      padding: 10px 16px;
+      font-size: 0.9rem;
+    }
+
+    .error {
+      font-size: 0.75rem;
+    }
+  }
+}

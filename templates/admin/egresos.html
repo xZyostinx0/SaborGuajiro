@@ -1,0 +1,178 @@
+{% extends 'admin_general.html' %}
+
+{% block titulo %}Registrar Egreso - Panel Administrativo{% endblock %}
+
+<!-- CSS Específico de Egresos -->
+{% block estilos %}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/egresos.css') }}">
+{% endblock %}
+
+{% block contenido %}
+
+<!-- Contenedor Principal (dentro de main-content del base) -->
+<main class="contenedor">
+  <!-- Formulario -->
+  <section class="formulario-contenedor">
+    <h2>Registrar Nuevo Egreso</h2>
+    <form action="{{ url_for('egresos.guardar_egreso') }}" method="POST" novalidate id="formEgreso">
+      <div class="form-group">
+        <label for="descripcion">Descripción:</label>
+        <input type="text" id="descripcion" name="descripcion" placeholder="Ej. Compra de materiales" required />
+        <div class="error" id="error-descripcion">Este campo es requerido.</div>
+      </div>
+
+      <div class="form-group">
+        <label for="monto">Monto:</label>
+        <input type="number" id="monto" name="monto" placeholder="Ej. 1500.00" min="0.01" step="0.01" required />
+        <div class="error" id="error-monto">El monto debe ser mayor a 0.</div>
+      </div>
+
+      <button type="submit" class="btn-guardar">Guardar Egreso</button>
+    </form>
+  </section>
+
+  <!-- Tabla -->
+  <section class="tabla-contenedor">
+    <h2>Historial de Egresos</h2>
+    <table id="tablaEgresos" aria-label="Tabla de egresos">
+      <thead>
+        <tr>
+          <th>Fecha</th>
+          <th>Descripción</th>
+          <th>Monto</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% if egresos %}
+          {% for egreso in egresos %}
+            <tr>
+              <td>{{ egreso.fecha.strftime('%Y-%m-%d %H:%M') if egreso.fecha else "—" }}</td>
+              <td>{{ egreso.descripcion }}</td>
+              <td>${{ "%.2f"|format(egreso.cantidad) }}</td>
+              <td>
+                <form method="POST" action="{{ url_for('egresos.eliminar_egreso', id=egreso.EG_id) }}"
+                  onsubmit="confirmDeleteEgreso(event, '{{ egreso.EG_id }}')">
+                  <button type="submit" class="btn-eliminar">Eliminar</button>
+                </form>
+
+
+              </td>
+            </tr>
+          {% endfor %}
+        {% else %}
+          <tr>
+            <td colspan="4" style="text-align: center; color: #999; padding: 20px;">No hay egresos registrados.</td>
+          </tr>
+        {% endif %}
+      </tbody>
+    </table>
+
+    <!-- Total -->
+    <div class="total-contenedor">
+      <h3>Total de Egresos:</h3>
+      <p class="total-monto">
+        ${{ "%.2f"|format(egresos | sum(attribute='cantidad')) if egresos else 0.00 }}
+      </p>
+    </div>
+  </section>
+</main>
+{% endblock %}
+
+{% block scripts %}
+  <!-- Scripts del base (heredados) + específicos de egresos -->
+  {{ super() }}  <!-- Incluye scripts del base si los hay -->
+
+  <script>
+    document.getElementById('formEgreso').addEventListener('submit', function(e) {
+      e.preventDefault(); // siempre detener el envío
+      let valid = true;
+      const descripcion = document.getElementById('descripcion').value.trim();
+      const monto = parseFloat(document.getElementById('monto').value);
+
+      // Validar campos
+      if (!descripcion) {
+        document.getElementById('error-descripcion').style.display = 'block';
+        valid = false;
+      } else {
+        document.getElementById('error-descripcion').style.display = 'none';
+      }
+
+      if (isNaN(monto) || monto <= 0) {
+        document.getElementById('error-monto').style.display = 'block';
+        valid = false;
+      } else {
+        document.getElementById('error-monto').style.display = 'none';
+      }
+
+      if (!valid) {
+        Swal.fire({
+          icon: 'error',
+          title: 'Error de Validación',
+          text: 'Por favor, corrige los campos requeridos.',
+          confirmButtonColor: '#6a2d1c'
+        });
+        return;
+      }
+
+      // Confirmación antes de enviar
+      Swal.fire({
+        title: '¿Confirmar Egreso?',
+        text: `¿Registrar egreso por $${monto.toFixed(2)}?`,
+        icon: 'question',
+        showCancelButton: true,
+        confirmButtonColor: '#6a2d1c',
+        cancelButtonColor: '#6c757d',
+        confirmButtonText: 'Sí, guardar',
+        cancelButtonText: 'Cancelar'
+      }).then((result) => {
+        if (result.isConfirmed) {
+          e.target.submit(); // envío manual si confirma
+        }
+      });
+    });
+
+
+    function confirmDeleteEgreso(event, id) {
+      event.preventDefault();
+
+      Swal.fire({
+        title: '¿Eliminar Egreso?',
+        text: 'Esta acción no se puede deshacer.',
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#e74c3c',
+        cancelButtonColor: '#6c757d',
+        confirmButtonText: 'Sí, eliminar',
+        cancelButtonText: 'Cancelar'
+      }).then((result) => {
+        if (result.isConfirmed) {
+          event.target.submit();
+        }
+      });
+    }
+
+    const logoutBtn = document.getElementById('logoutBtn');
+      if (logoutBtn) {
+        logoutBtn.addEventListener('click', e => {
+          e.preventDefault();
+          Swal.fire({
+            title: '¿Cerrar Sesión?',
+            text: '¿Estás seguro?',
+            icon: 'question',
+            showCancelButton: true,
+            confirmButtonColor: '#e74c3c',
+            cancelButtonColor: '#6c757d',
+            confirmButtonText: 'Sí, cerrar sesión',
+            cancelButtonText: 'Cancelar'
+          }).then(result => {
+            if (result.isConfirmed) window.location.href = "{{ url_for('login.logout') }}";
+          });
+        });
+      }
+
+  </script>
+
+
+
+{% endblock %}

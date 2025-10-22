@@ -1,0 +1,94 @@
+{% extends 'admin_general.html' %}
+
+{% block titulo %}Editar Usuario - Panel Administrativo{% endblock %}
+
+<!-- CSS y Recursos Específicos -->
+{% block estilos %}
+  <!-- Font Awesome para iconos -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- CSS Específico de Usuarios (compartido con listado) -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/usuarios_editar.css') }}">
+{% endblock %}
+
+{% block contenido %}
+
+
+<!-- Layout: Solo Formulario para Edición -->
+<div class="dashboard-layout">
+  <!-- Información Actual del Usuario (opcional, para contexto) -->
+  <div class="info-section">
+    <h2><i class="fas fa-user-edit"></i> Editar Usuario - ID {{ usuario.U_id }}</h2>
+    <div class="info-card">
+      <p><strong>Nombre Actual:</strong> {{ usuario.U_nombre }}</p>
+      <p><strong>Correo Actual:</strong> {{ usuario.U_correo }}</p>
+      <p><strong>Rol Actual:</strong> 
+        <span class="rol-badge {{ usuario.U_rol }}">
+          <i class="fas fa-user-{{ 'crown' if usuario.U_rol == 'admin' else 'shield-alt' }}"></i>
+          {{ usuario.U_rol.title() }}
+        </span>
+      </p>
+      {% if usuario.U_fecha_creacion %}
+        <p><strong>Fecha de Creación:</strong> {{ usuario.U_fecha_creacion.strftime('%Y-%m-%d %H:%M') }}</p>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- Formulario para Editar Usuario -->
+  <div class="form-section">
+    <h2><i class="fas fa-edit"></i> Actualizar Datos</h2>
+    <form action="{{ url_for('usuarios.actualizar_usuario', id=usuario.U_id) }}" method="POST" id="form-usuario" class="form-container">
+      <label for="U_nombre">Nombre Completo:</label>
+      <input type="text" id="U_nombre" name="U_nombre" value="{{ usuario.U_nombre }}" placeholder="Ej. Juan Pérez" required>
+
+      <label for="U_contrasena">Nueva Contraseña (opcional):</label>
+      <input type="password" id="U_contrasena" name="U_contrasena" placeholder="Deja vacío para no cambiar">
+
+      <label for="U_correo">Correo Electrónico:</label>
+      <input type="email" id="U_correo" name="U_correo" value="{{ usuario.U_correo }}" placeholder="Ej. juan@example.com" required>
+
+      <label for="U_rol">Rol:</label>
+      <select id="U_rol" name="U_rol" required>
+        <option value="admin" {{ 'selected' if usuario.U_rol == 'admin' else '' }}>Admin</option>
+        <option value="empleado" {{ 'selected' if usuario.U_rol == 'empleado' else '' }}>Empleado</option>
+      </select>
+
+      <div class="form-actions">
+        <button type="submit"><i class="fas fa-save"></i> Actualizar Usuario</button>
+        <a href="{{ url_for('usuarios.listado_usuarios') }}" class="btn-cancelar">Cancelar</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+  <!-- Scripts del base (heredados) -->
+  {{ super() }}
+  <!-- Scripts específicos de usuarios (opcionales) -->
+  <script src="{{ url_for('static', filename='js/admin.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/admin_sidebar.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/usuarios_edit.js') }}"></script>
+
+  <!-- Script para Confirmación de Logout -->
+  <!-- Confirmar Cerrar Sesión -->
+  <script>
+    const logoutBtn = document.getElementById('logoutBtn');
+      if (logoutBtn) {
+        logoutBtn.addEventListener('click', e => {
+          e.preventDefault();
+          Swal.fire({
+            title: '¿Cerrar Sesión?',
+            text: '¿Estás seguro?',
+            icon: 'question',
+            showCancelButton: true,
+            confirmButtonColor: '#e74c3c',
+            cancelButtonColor: '#6c757d',
+            confirmButtonText: 'Sí, cerrar sesión',
+            cancelButtonText: 'Cancelar'
+          }).then(result => {
+            if (result.isConfirmed) window.location.href = "{{ url_for('login.logout') }}";
+          });
+        });
+      }
+  </script>
+{% endblock %}

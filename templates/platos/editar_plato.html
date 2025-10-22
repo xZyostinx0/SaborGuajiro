@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Editar Plato</title>
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+  <main class="form-container">
+    <h2>Editar Plato</h2>
+    <form id="formEditarPlato">
+      <input type="hidden" id="platoId">
+
+      <label for="nombre">Nombre del plato:</label>
+      <input type="text" id="nombre" required>
+
+      <label for="precio">Precio:</label>
+      <input type="number" id="precio" required step="0.01">
+
+      <button type="submit">Guardar Cambios</button>
+    </form>
+
+    <a href="admin.html" class="btn-small">⬅ Volver al Menú</a>
+  </main>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const params = new URLSearchParams(window.location.search);
+      const id = params.get("id");
+
+      const plato = platos.find(p => p.id == id);
+      if (plato) {
+        document.getElementById("platoId").value = plato.id;
+        document.getElementById("nombre").value = plato.nombre;
+        document.getElementById("precio").value = plato.precio;
+      }
+
+      
+      document.getElementById("formEditarPlato").addEventListener("submit", e => {
+        e.preventDefault();
+
+        if (confirm("¿Seguro que deseas guardar los cambios en este plato?")) {
+          plato.nombre = document.getElementById("nombre").value;
+          plato.precio = parseFloat(document.getElementById("precio").value);
+
+          localStorage.setItem("platos", JSON.stringify(platos));
+
+          alert("✅ Plato actualizado correctamente.");
+          window.location.href = "admin.html";
+        } else {
+          alert("❌ Cambios cancelados.");
+        }
+      });
+    });
+
+    const logoutBtn = document.getElementById('logoutBtn');
+      if (logoutBtn) {
+        logoutBtn.addEventListener('click', e => {
+          e.preventDefault();
+          Swal.fire({
+            title: '¿Cerrar Sesión?',
+            text: '¿Estás seguro?',
+            icon: 'question',
+            showCancelButton: true,
+            confirmButtonColor: '#e74c3c',
+            cancelButtonColor: '#6c757d',
+            confirmButtonText: 'Sí, cerrar sesión',
+            cancelButtonText: 'Cancelar'
+          }).then(result => {
+            if (result.isConfirmed) window.location.href = "{{ url_for('login.logout') }}";
+          });
+        });
+      }
+  </script>
+</body>
+</html>

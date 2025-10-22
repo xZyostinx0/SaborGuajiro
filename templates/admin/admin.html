@@ -1,0 +1,158 @@
+{% extends 'admin_general.html' %}
+
+{% block titulo %}Dashboard - Panel Administrativo{% endblock %}
+
+{% block estilos %}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+{% endblock %}
+
+{% block contenido %}
+{% if session.get('U_rol') == 'admin' %}
+  <!-- Cards (datos desde BD) -->
+  <section class="cards">
+    <div class="card">
+      <h3>Total Ingresos</h3>
+      <p class="text-success">${{ "%.2f"|format(total_ingresos or 0) }}</p>
+    </div>
+    <div class="card">
+      <h3>Total Egresos</h3>
+      <p class="text-danger">${{ "%.2f"|format(total_egresos or 0) }}</p>
+    </div>
+    <div class="card">
+      <h3>Balance General</h3>
+      {% if balance >= 0 %}
+        <p class="text-success">+${{ "%.2f"|format(balance) }}</p>
+      {% else %}
+        <p class="text-danger">-${{ "%.2f"|format(balance|abs) }}</p>
+      {% endif %}
+    </div>
+  </section>
+{% endif %}
+<!-- Tabla Pedidos Activos -->
+<section class="panel-content">
+  <h2>Pedidos Activos</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>ID Pedido</th>
+        <th>Plato</th>
+        <th>Cantidad</th>
+        <th>Precio Unitario</th>
+        <th>Total Pedido</th>
+        <th>Mesa</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody id="tbodyPedidosActivos"></tbody>
+  </table>
+</section>
+
+<!-- Dashboard de Ventas -->
+<section class="dashboard-section">
+  <h2>VENTAS</h2>
+  
+  <div class="controls">
+    <button class="btn-periodo active" onclick="cambiarPeriodo('semanal', event)">Semanal</button>
+    <button class="btn-periodo" onclick="cambiarPeriodo('mensual', event)">Mensual</button>
+  </div>
+
+  <div class="chart-container">
+    <canvas id="ventasChart"></canvas>
+  </div>
+  
+  <div class="ventas-recientes">
+    <h3>Últimas Ventas</h3>
+    <div id="lista-ventas">
+      <!-- Se llenará dinámicamente -->
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+  <script src="{{ url_for('static', filename='js/admin_base.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/admin.js') }}"></script>
+
+  <script>
+  async function actualizarDashboard() {
+    try {
+      const respuesta = await fetch("/api/dashboard_data");
+      if (!respuesta.ok) return;
+      const datos = await respuesta.json();
+
+      // 🔹 Actualiza los textos del dashboard
+      document.querySelector(".card:nth-child(1) p").textContent = "$" + datos.total_ingresos.toFixed(2);
+      document.querySelector(".card:nth-child(2) p").textContent = "$" + datos.total_egresos.toFixed(2);
+
+      const balanceElem = document.querySelector(".card:nth-child(3) p");
+      if (datos.balance >= 0) {
+        balanceElem.textContent = "+$" + datos.balance.toFixed(2);
+        balanceElem.classList.remove("text-danger");
+        balanceElem.classList.add("text-success");
+      } else {
+        balanceElem.textContent = "-$" + Math.abs(datos.balance).toFixed(2);
+        balanceElem.classList.remove("text-success");
+        balanceElem.classList.add("text-danger");
+      }
+
+    } catch (error) {
+      console.error("Error al actualizar dashboard:", error);
+    }
+  }
+
+  // 🔄 Actualiza cada 10 segundos
+  setInterval(actualizarDashboard, 10000);
+  actualizarDashboard();
+
+
+  async function actualizarPedidosActivos() {
+    try {
+      const respuesta = await fetch("/api/pedidos_activos");
+      if (!respuesta.ok) return;
+      const pedidos = await respuesta.json();
+
+      const tbody = document.getElementById("tbodyPedidosActivos");
+      tbody.innerHTML = ""; // limpia la tabla
+
+      if (pedidos.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="7" style="text-align:center; color:#999; padding:10px;">
+              No hay pedidos activos.
+            </td>
+          </tr>`;
+        return;
+      }
+
+      pedidos.forEach(p => {
+        const fila = document.createElement("tr");
+        fila.innerHTML = `
+          <td>${p.P_id}</td>
+          <td>${p.PL_nombre}</td>
+          <td>${p.P_cantidad}</td>
+          <td>$${parseFloat(p.PL_precio).toFixed(2)}</td>
+          <td>$${parseFloat(p.P_total).toFixed(2)}</td>
+          <td>${p.P_mesa || "-"}</td>
+          <td>
+            <span class="badge ${p.P_estado === 'activo' ? 'text-success' : 'text-warning'}">
+              ${p.P_estado}
+            </span>
+          </td>
+        `;
+        tbody.appendChild(fila);
+      });
+
+    } catch (error) {
+      console.error("Error al actualizar pedidos activos:", error);
+    }
+  }
+
+  // 🔄 Actualizar tabla y dashboard cada 10 segundos
+  setInterval(() => {
+    actualizarDashboard();
+    actualizarPedidosActivos();
+  }, 10000);
+
+  actualizarPedidosActivos();
+</script>
+{% endblock %}

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Sabor Guajiro - Bienvenido </title>
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='img/logo.png') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/Index.css') }}">
+    <style>
+        .hero {
+            height: 70vh;
+            background: linear-gradient(rgba(107,45,26,0.7), rgba(139,69,19,0.7)), 
+                        url("{{ url_for('static', filename='img/caption.jpg') }}") center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            margin-bottom: 25px;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Contenido Principal -->
+    <main class="main-content">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Bienvenidos a Sabor Guajiro</h1>
+                <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Doloribus ullam exercitationem sequi esse suscipit deleniti, magnam aliquam asperiores quod beatae quae distinctio harum neque optio maxime dignissimos officiis nam quia? Lorem ipsum dolor sit amet consectetur adipisicing elit. Eos cum obcaecati, repellendus a expedita error, veniam ratione ad totam iure, animi perspiciatis ducimus! Est amet sint illum</p>
+                <div>
+                    <a href="{{ url_for('menu.menu') }}" class="btn btn-secondary">Ver Menú</a>
+                </div>
+            </div>
+        </section>
+
+        <div class="container">
+            <!-- Carrusel de Imágenes -->
+            <div class="carousel">
+                <div class="carousel-slides">
+                    <div class="carousel-slide">
+                        <img src="{{ url_for('static', filename='img/caption.jpg') }}" alt="">
+                    </div>
+                    <div class="carousel-slide">
+                        <img src="{{ url_for('static', filename='img/plato1.jpg') }}" alt="">
+                    </div>
+                    <div class="carousel-slide">
+                        <img src="{{ url_for('static', filename='img/intro-restaurant-plaza.jpg') }}" alt="">
+                    </div>
+                    <div class="carousel-slide">
+                        <img src="{{ url_for('static', filename='img/plato2.jpg') }}" alt="">
+                    </div>
+                    <div class="carousel-slide">
+                        <img src="{{ url_for('static', filename='img/arrozCarne.jpg') }}" alt="">
+                    </div>
+                    <div class="carousel-slide">
+                        <img src="{{ url_for('static', filename='img/flan-de-caramelo.jpg') }}" alt="">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Especialidades -->
+            <section id="especialidades" class="content-section">
+                <h2 class="section-title">Nuestras Especialidades</h2>
+                <div class="cards-grid">
+                    <div class="card">
+                        <img src="{{ url_for('static', filename='img/plato1.jpg') }}" alt="">
+                        <h3>aloz</h3>
+                        <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Ullam eius dolor exercitationem quidem expedita consequuntur quos maiores at, nemo quia laboriosam facilis, asperiores fugiat. Ea commodi ratione velit nobis perspiciatis?</p>
+                        <span class="precio">$25.907</span>
+                    </div>
+                    <div class="card">
+                        <img src="{{ url_for('static', filename='img/images.jpg') }}" alt="">
+                        <h3>pescao</h3>
+                        <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Maxime consequatur illo laudantium ad dolores natus cum, perferendis mollitia incidunt sint doloremque consequuntur sed qui fugit earum provident illum delectus. Tenetur?</p>
+                        <span class="precio">$29.500</span>
+                    </div>
+                    <div class="card">
+                        <img src="{{ url_for('static', filename='img/plato2.jpg') }}" alt="">
+                        <h3>calne</h3>
+                        <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Officia eum est assumenda quod cupiditate non repudiandae id! Velit, mollitia sapiente. Magni, possimus nisi nostrum hic earum quisquam dolor cumque ipsum!</p>
+                        <span class="precio">$00.00</span>
+                    </div>
+                    <div class="card">
+                        <img src="{{ url_for('static', filename='img/plato2.jpg') }}" alt="">
+                        <h3>calne</h3>
+                        <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Officia eum est assumenda quod cupiditate non repudiandae id! Velit, mollitia sapiente. Magni, possimus nisi nostrum hic earum quisquam dolor cumque ipsum!</p>
+                        <span class="precio">$00.00</span>
+                    </div>
+                    <div class="card">
+                        <img src="{{ url_for('static', filename='img/plato2.jpg') }}" alt="">
+                        <h3>calne</h3>
+                        <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Officia eum est assumenda quod cupiditate non repudiandae id! Velit, mollitia sapiente. Magni, possimus nisi nostrum hic earum quisquam dolor cumque ipsum!</p>
+                        <span class="precio">$00.00</span>
+                    </div>
+                    <div class="card">
+                        <img src="{{ url_for('static', filename='img/plato2.jpg') }}" alt="">
+                        <h3>calne</h3>
+                        <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Officia eum est assumenda quod cupiditate non repudiandae id! Velit, mollitia sapiente. Magni, possimus nisi nostrum hic earum quisquam dolor cumque ipsum!</p>
+                        <span class="precio">$00.00</span>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Footer -->
+        <footer id="contacto">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Sabor Guajiro</h3>
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Nobis eos architecto iste asperiores recusandae quisquam dolore, nihil in esse maiores deserunt possimus itaque totam corporis reprehenderit molestias, sequi nulla. Doloremque! </p>
+                </div>
+                <div class="footer-section">
+                    <h3>Contacto</h3>
+                    <p>📍 Av. Avenida 123, Galapa</p>
+                    <p>📞 +57 (300) 000-0000</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Horario</h3>
+                    <p>Lunes a Viernes: 00:00 - 00:00</p>
+                    <p>Sábados: 00:00 - 00:00</p>
+                    <p>Domingos: 00:00 - 00:00</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Síguenos</h3>
+                    <div class="social-links">
+                        <a href="https://www.instagram.com/sabor.guajiro23?igsh=MWt0MmdxbWl3bHBteQ=="> -Instagram- </a>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; Sabor Guajiro - Comida de Mar. Todos los derechos reservados.</p>
+            </div>
+        </footer>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/Index.js') }}"></script>
+</body>
+</html>

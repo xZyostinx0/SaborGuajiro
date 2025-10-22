@@ -1,0 +1,83 @@
+/* Fondo general */
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #b71c1c, #f57c00);
+}
+
+/* Contenedor del login */
+#login {
+  background: rgba(255, 255, 255, 0.9); /* Blanco translúcido */
+  padding: 40px;
+  border-radius: 15px;
+  width: 350px;
+  text-align: center;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+  position: relative;
+}
+
+/* Imagen del logo */
+#login img {
+  display: block;
+  margin: 0 auto 20px;
+  max-width: 120px;
+}
+
+/* Título */
+#login h2 {
+  margin-bottom: 20px;
+  color: #b71c1c;
+  font-size: 1.5rem;
+}
+
+/* Inputs */
+#login input {
+  width: 90%;
+  padding: 12px;
+  margin: 10px 0;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 1rem;
+  outline: none;
+  transition: border 0.3s;
+}
+
+#login input:focus {
+  border: 1px solid #f57c00;
+}
+
+/* Botón */
+#login button {
+  width: 100%;
+  padding: 12px;
+  background: #b71c1c;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+  margin-top: 15px;
+  transition: background 0.3s;
+}
+
+#login button:hover {
+  background: #f57c00;
+}
+
+/* Enlace */
+#login a {
+  display: block;
+  margin-top: 15px;
+  color: #b71c1c;
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: color 0.3s;
+}
+
+#login a:hover {
+  color: #f57c00;
+}

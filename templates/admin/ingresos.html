@@ -1,0 +1,105 @@
+{% extends 'admin_general.html' %}
+
+{% block titulo %}Historial de Ingresos - Panel Administrativo{% endblock %}
+
+{% block estilos %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/ingresos.css') }}">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+{% endblock %}
+
+{% block contenido %}
+<main class="contenedor">
+  <section class="tabla-contenedor">
+    <h2>Historial de Ingresos</h2>
+    <table id="tablaIngresos" aria-label="Tabla de ingresos">
+      <thead>
+        <tr>
+          <th>Fecha y Hora</th>
+          <th>Descripción</th>
+          <th>Monto</th>
+          <th>Registrado por</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% if ingresos %}
+          {% for ingreso in ingresos %}
+            <tr>
+              <td>{{ ingreso.I_fecha }}</td>
+              <td>{{ ingreso.I_descripcion }}</td>
+              <td>${{ "%.2f"|format(ingreso.I_monto) }}</td>
+              <td>{{ ingreso.I_usuario_nombre or '—' }}</td>
+              <td>
+                <form method="POST" 
+                      action="{{ url_for('ingresos.eliminar_ingreso', id=ingreso.I_id) }}" 
+                      class="form-eliminar" 
+                      style="display:inline;">
+                  <button type="submit" class="deleteBtn">
+                    <i class="fa fa-trash"></i> Eliminar
+                  </button>
+                </form>
+              </td>
+            </tr>
+          {% endfor %}
+        {% else %}
+          <tr>
+            <td colspan="5" style="text-align: center; color: #999; padding: 20px;">
+              No hay ingresos registrados.
+            </td>
+          </tr>
+        {% endif %}
+      </tbody>
+    </table>
+
+    <div class="total-contenedor">
+      <h3>Total de Ingresos:</h3>
+      <p class="total-monto">
+        ${{ "%.2f"|format(ingresos | sum(attribute='I_monto')) if ingresos else 0.00 }}
+      </p>
+    </div>
+  </section>
+</main>
+{% endblock %}
+
+{% block scripts %}
+{{ super() }}
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+  // Confirmación para eliminar (solo si el botón existe, es decir, si es admin)
+  document.querySelectorAll('.form-eliminar').forEach(form => {
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      Swal.fire({
+        title: '¿Eliminar ingreso?',
+        text: 'Esta acción no se puede deshacer.',
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#e74c3c',
+        cancelButtonColor: '#6c757d',
+        confirmButtonText: 'Sí, eliminar',
+        cancelButtonText: 'Cancelar'
+      }).then(result => {
+        if (result.isConfirmed) {
+          form.submit();
+        }
+      });
+    });
+  });
+
+  // ✅ Verificar si hay error de permisos en la URL y mostrar SweetAlert
+  document.addEventListener('DOMContentLoaded', () => {
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get('error') === 'permisos') {
+      Swal.fire({
+        title: 'Acción no permitida',
+        text: 'La acción que intentas realizar no está permitida con tu rol actual.',
+        icon: 'error',
+        confirmButtonColor: '#e74c3c',
+        confirmButtonText: 'Entendido'
+      });
+      // Limpiar la URL para evitar re-mostrar
+      window.history.replaceState(null, null, window.location.pathname);
+    }
+  });
+</script>
+{% endblock %}

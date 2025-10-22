@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block titulo %}Panel Administrativo{% endblock %}</title>
+  
+  <link rel="icon" type="image/png" href="{{ url_for('static', filename='img/logo.png') }}">
+
+  <!-- CSS Externo: Base -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/admin_general.css') }}">
+  
+  <!-- CSS Específico por página (opcional, se enlaza en hijos si es necesario) -->
+  {% block estilos %}{% endblock %}
+  
+  <!-- Chart.js y SweetAlert2 CDN (globales) -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body>
+  <!-- Overlay y Botón Hamburguesa -->
+  <div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
+  <button class="menu-toggle" onclick="toggleSidebar()" aria-label="Abrir menú">☰</button>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="logo">
+      <img src="{{ url_for('static', filename='img/logo.png') }}" alt="Logo Sabor Guajiro">
+      <h2>Sabor Guajiro</h2>
+    </div>
+    <ul>
+      <li><a href="{{ url_for('admin.dashboard') }}">Inicio</a></li>
+      {% if session.get('U_rol') == 'admin' %}
+        <li><a href="{{ url_for('egresos.listado_egresos') }}">Egresos</a></li>
+      {% endif %}
+      <li><a href="{{ url_for('ingresos.listado_ingresos') }}">Ingresos</a></li>
+      <li><a href="{{ url_for('platos.crear') }}">Platos/Productos</a></li>
+      <li><a href="{{ url_for('menu.menu') }}">Ver Menú</a></li>
+      {% if session.get('U_rol') == 'admin' %}
+        <li><a href="{{ url_for('usuarios.listado_usuarios') }}">Gestión Usuarios</a></li>
+      {% endif %}
+      <li><a href="#" id="logoutBtn" data-url="{{ url_for('login.logout') }}" class="btn-logout">Cerrar Sesión</a></li>
+    </ul>
+  </aside>
+
+  <div class="main-content">
+    <header>
+      <h1>Panel Administrativo</h1>
+      <div class="header-actions">
+        <p>Bienvenido, <strong>{{ session.get('U_nombres', 'Admin') }}</strong></p>
+      </div>
+    </header>
+
+    <!-- Contenido principal: Se llena por el hijo -->
+    {% block contenido %}{% endblock %}
+  </div>
+
+  <!-- Scripts Globales -->
+  {% block scripts %}
+    <script src="{{ url_for('static', filename='js/admin_sidebar.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/admin.js') }}"></script>
+  {% endblock %}
+</body>
+</html>
